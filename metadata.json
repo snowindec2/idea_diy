@@ -1,0 +1,5 @@
+{
+  "name": "IdeaSpark - 创意发散助手",
+  "description": "一个基于 Gemini API 的创意联想与发散工具，通过玻璃质感的 UI 提供沉浸式的头脑风暴体验。",
+  "requestFramePermissions": []
+}
