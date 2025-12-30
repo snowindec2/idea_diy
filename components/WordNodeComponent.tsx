@@ -49,6 +49,9 @@ export const WordNodeComponent: React.FC<WordNodeComponentProps> = ({
   const handleMouseDown = (e: React.MouseEvent) => {
     e.stopPropagation();
     if ((e.target as HTMLElement).closest('button, input')) return;
+    
+    // 只处理左键点击
+    if (e.button !== 0) return;
 
     setIsDragging(true);
     hasMoved.current = false;
@@ -182,11 +185,7 @@ export const WordNodeComponent: React.FC<WordNodeComponentProps> = ({
           {isInputMode ? <X size={12} strokeWidth={3} /> : <Plus size={12} strokeWidth={3} />}
         </button>
 
-        {isExpanding && (
-          <div className="absolute inset-0 flex items-center justify-center rounded-full bg-white/40 z-30">
-            <div className="w-5 h-5 border-2 border-black border-t-transparent rounded-full animate-spin"></div>
-          </div>
-        )}
+        {/* 移除了中间转圈等待效果，只保留呼吸效果 */}
 
         <div className="flex flex-col items-center justify-center w-full px-1 pointer-events-none">
           {isInputMode ? (
@@ -218,11 +217,6 @@ export const WordNodeComponent: React.FC<WordNodeComponentProps> = ({
               >
                 {node.zh}
               </span>
-              {node.en && (
-                <span className="text-[10px] mt-0.5 opacity-40 uppercase font-bold tracking-widest break-words w-full px-1" style={{ color: isSelected ? '#000' : accentColor }}>
-                  {node.en}
-                </span>
-              )}
             </>
           )}
         </div>

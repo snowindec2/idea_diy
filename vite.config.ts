@@ -12,7 +12,8 @@ export default defineConfig(({ mode }) => {
       plugins: [react()],
       define: {
         'process.env.API_KEY': JSON.stringify(env.GEMINI_API_KEY),
-        'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY)
+        'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY),
+        'process.env.QWEN_API_KEY': JSON.stringify(env.QWEN_API_KEY || 'sk-3642f5e076594fdba6b608ad5c9757ce')
       },
       resolve: {
         alias: {
